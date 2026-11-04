@@ -581,14 +581,6 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
         ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
         ctx.fill();
 
-        // Assistant newly added node indicator
-        if (node.isAssistantProposal) {
-          ctx.beginPath();
-          ctx.arc(node.x + r * 0.7, node.y - r * 0.7, 4, 0, Math.PI * 2);
-          ctx.fillStyle = '#fbbf24';
-          ctx.fill();
-        }
-
         // Info Badge indicator icon [i] / [✓]
         if (node.infoBadge?.content) {
           const badgeX = node.x + r * 0.75;

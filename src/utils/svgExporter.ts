@@ -19,6 +19,7 @@ const processedKatexCss = rawKatexCss.replace(
 
 /**
  * Parses markdown-like note card content and generates styled HTML with real KaTeX formulas.
+ * Uses nowrap lines so the card hugs the longest line tightly (matching in-app card layout).
  */
 function renderCardBodyHtml(raw: string, bodyFontSize: number): string {
   if (!raw) return '';
@@ -56,13 +57,14 @@ function renderCardBodyHtml(raw: string, bodyFontSize: number): string {
         }
       });
 
-      return `<div style="margin: 3px 0; line-height: 1.5;">${lineInner}</div>`;
+      return `<div style="margin: 2px 0; line-height: 1.45; white-space: nowrap;">${lineInner}</div>`;
     })
     .join('');
 }
 
 /**
- * Calculates wrap-aware card dimensions to ensure complete visibility in SVG export without bottom clipping.
+ * Calculates exact tight card dimensions matching the in-app card layout,
+ * eliminating excessive right-side margins and ensuring full vertical content visibility.
  */
 function calculateAccurateCardDimensions(
   rawContent: string,
@@ -72,29 +74,17 @@ function calculateAccurateCardDimensions(
   cardPadding: number,
   scaleMul: number
 ): { cardWidth: number; cardHeight: number } {
-  const headerWidth = headerTitle.length * (headerFontSize * 0.62) + 24;
+  const headerWidth = headerTitle.length * (headerFontSize * 0.58);
   const rawLines = (rawContent || '').split(/\r?\n/);
   const pattern = /(\$\$.*?\$\$|\$.*?\$|\*\*.*?\*\*|🟨|🟦|🟩|🟡|🔵|🟢|\[■:(?:yellow|blue|green|gold|cyan)\])/g;
 
-  // 1. Calculate natural unwrapped width of each line
   let maxLineWidth = headerWidth;
-  const lineMetrics: Array<{
-    type: 'empty' | 'content';
-    height: number;
-    width: number;
-    isMultiLineMath: boolean;
-    mathRowCount: number;
-  }> = [];
+  let totalContentHeight = 0;
+  const singleLineHeight = Math.round(bodyFontSize * 1.45);
 
   rawLines.forEach(line => {
     if (!line.trim()) {
-      lineMetrics.push({
-        type: 'empty',
-        height: Math.round(bodyFontSize * 0.75),
-        width: 0,
-        isMultiLineMath: false,
-        mathRowCount: 1,
-      });
+      totalContentHeight += Math.round(bodyFontSize * 0.75);
       return;
     }
 
@@ -115,15 +105,15 @@ function calculateAccurateCardDimensions(
         if (rows > 1) {
           isMultiLineMath = true;
           mathRowCount = Math.max(mathRowCount, rows);
-          lineWidth += Math.max(90, (formula.length / rows) * (bodyFontSize * 0.85) + 40);
+          lineWidth += Math.max(80, (formula.length / rows) * (bodyFontSize * 0.75) + 30);
         } else {
-          lineWidth += Math.max(45, formula.length * (bodyFontSize * 0.65) + 20);
+          lineWidth += Math.max(35, formula.length * (bodyFontSize * 0.58) + 16);
         }
       } else if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
         const text = part.slice(2, -2);
         const zh = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
         const nonZh = text.length - zh;
-        lineWidth += nonZh * (bodyFontSize * 0.62) + zh * (bodyFontSize * 1.05);
+        lineWidth += nonZh * (bodyFontSize * 0.62) + zh * (bodyFontSize * 1.0);
       } else if (
         part === '🟨' ||
         part === '🟡' ||
@@ -133,11 +123,11 @@ function calculateAccurateCardDimensions(
         part === '🟢' ||
         part.startsWith('[■:')
       ) {
-        lineWidth += bodyFontSize * 1.3 + 6;
+        lineWidth += bodyFontSize * 1.25 + 4;
       } else {
         const zh = (part.match(/[\u4e00-\u9fa5]/g) || []).length;
         const nonZh = part.length - zh;
-        lineWidth += nonZh * (bodyFontSize * 0.58) + zh * (bodyFontSize * 1.0);
+        lineWidth += nonZh * (bodyFontSize * 0.58) + zh * (bodyFontSize * 0.95);
       }
     });
 
@@ -145,43 +135,16 @@ function calculateAccurateCardDimensions(
       maxLineWidth = lineWidth;
     }
 
-    lineMetrics.push({
-      type: 'content',
-      height: 0,
-      width: lineWidth,
-      isMultiLineMath,
-      mathRowCount,
-    });
-  });
-
-  // 2. Determine optimal card width
-  const maxAllowableWidth = 640 * scaleMul;
-  const minAllowableWidth = 280 * scaleMul;
-  const idealContentWidth = Math.max(minAllowableWidth, Math.min(maxLineWidth, maxAllowableWidth));
-  const cardWidth = Math.ceil(idealContentWidth + cardPadding * 2 + 16);
-  const innerUsableWidth = Math.max(200, cardWidth - cardPadding * 2 - 12);
-
-  // 3. Compute total content height considering wrapped lines
-  const singleLineHeight = Math.round(bodyFontSize * 1.55);
-  let totalContentHeight = 0;
-
-  lineMetrics.forEach(m => {
-    if (m.type === 'empty') {
-      totalContentHeight += m.height;
-      return;
-    }
-
-    if (m.isMultiLineMath) {
-      const mathH = m.mathRowCount * Math.round(bodyFontSize * 1.7) + 18;
-      totalContentHeight += mathH + 8;
+    if (isMultiLineMath) {
+      totalContentHeight += mathRowCount * Math.round(bodyFontSize * 1.6) + 16;
     } else {
-      const visualLines = Math.max(1, Math.ceil(m.width / innerUsableWidth));
-      totalContentHeight += visualLines * singleLineHeight + 4;
+      totalContentHeight += singleLineHeight + 4;
     }
   });
 
-  const headerHeight = Math.round(headerFontSize + 14 * scaleMul);
-  const cardHeight = Math.ceil(cardPadding + headerHeight + totalContentHeight + cardPadding + 28 * scaleMul);
+  const cardWidth = Math.ceil(maxLineWidth + cardPadding * 2 + 12);
+  const headerHeight = Math.round(headerFontSize + 10 * scaleMul);
+  const cardHeight = Math.ceil(cardPadding + headerHeight + totalContentHeight + cardPadding + 20 * scaleMul);
 
   return { cardWidth, cardHeight };
 }
@@ -331,21 +294,23 @@ export function generateGraphSvg(
       ${processedKatexCss}
       .svg-card-overlay {
         box-sizing: border-box;
-        background-color: rgba(10, 15, 29, 0.95);
+        background-color: rgba(10, 15, 29, 0.94);
         color: #e2e8f0;
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', sans-serif;
-        line-height: 1.5;
+        line-height: 1.45;
         user-select: none;
-        word-break: break-word;
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
         overflow: visible;
+        display: inline-block;
+        width: max-content;
+        min-width: max-content;
+        max-width: none;
       }
       .svg-card-header {
         font-weight: bold;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
       }
       .svg-latex-span {
         display: inline-block;
@@ -424,7 +389,7 @@ export function generateGraphSvg(
 
   svgContent += `  </g>\n\n  <!-- Graph Nodes Layer -->\n  <g id="nodes">\n`;
 
-  // Draw Nodes
+  // Draw Nodes (Smooth solid circles, no extra 3D highlight inner circles or yellow proposal dots)
   nodes.forEach(node => {
     const r = node.radius || 16;
     const color = node.color || '#38bdf8';
@@ -433,32 +398,23 @@ export function generateGraphSvg(
     svgContent += `    <circle cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" fill-opacity="0.25" filter="url(#nodeGlow)" />\n`;
     svgContent += `    <circle cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" />\n`;
 
-    // 3D Sphere Highlight Reflection
-    svgContent += `    <circle cx="${(node.x - r * 0.35).toFixed(1)}" cy="${(node.y - r * 0.35).toFixed(1)}" r="${(r * 0.4).toFixed(1)}" fill="#ffffff" fill-opacity="0.45" />\n`;
-
-    // Information badge indicator badge (small amber dot if has note card)
-    if (node.infoBadge?.content) {
-      const dotRadius = Math.max(3.5, r * 0.22);
-      const dotX = node.x + r * 0.72;
-      const dotY = node.y - r * 0.72;
-      svgContent += `    <circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="${dotRadius.toFixed(1)}" fill="#fbbf24" stroke="#0a0d14" stroke-width="1.5" />\n`;
-    }
-
-    // Node Labels
-    const labelFontSize = Math.max(12, r * 0.85);
-    const labelY = node.y + r + labelFontSize + 2;
+    // Node Labels (Relative font sizes matching canvas exactly: Math.min(20, r * 0.52))
+    const baseFont = Math.max(10, Math.min(20, r * 0.52));
+    const fontSizeEn = baseFont;
+    const fontSizeCn = Math.max(9, baseFont * 0.85);
+    const labelY = node.y + r + 4;
 
     if (node.labelCn && node.labelCn !== node.labelEn) {
-      svgContent += `    <text x="${node.x.toFixed(1)}" y="${labelY.toFixed(1)}" font-size="${labelFontSize.toFixed(1)}px" font-weight="bold" fill="#f8fafc" text-anchor="middle" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.8))">${escapeXml(node.labelEn)}</text>\n`;
-      svgContent += `    <text x="${node.x.toFixed(1)}" y="${(labelY + labelFontSize * 0.95 + 1).toFixed(1)}" font-size="${(labelFontSize * 0.82).toFixed(1)}px" font-weight="normal" fill="#94a3b8" text-anchor="middle" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.8))">${escapeXml(node.labelCn)}</text>\n`;
+      svgContent += `    <text x="${node.x.toFixed(1)}" y="${labelY.toFixed(1)}" font-size="${fontSizeEn.toFixed(1)}px" font-weight="600" fill="#f8fafc" text-anchor="middle" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.8))">${escapeXml(node.labelEn)}</text>\n`;
+      svgContent += `    <text x="${node.x.toFixed(1)}" y="${(labelY + fontSizeEn + 2).toFixed(1)}" font-size="${fontSizeCn.toFixed(1)}px" font-weight="normal" fill="#94a3b8" text-anchor="middle" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.8))">${escapeXml(node.labelCn)}</text>\n`;
     } else {
-      svgContent += `    <text x="${node.x.toFixed(1)}" y="${labelY.toFixed(1)}" font-size="${labelFontSize.toFixed(1)}px" font-weight="bold" fill="#f8fafc" text-anchor="middle" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.8))">${escapeXml(node.labelEn)}</text>\n`;
+      svgContent += `    <text x="${node.x.toFixed(1)}" y="${labelY.toFixed(1)}" font-size="${fontSizeEn.toFixed(1)}px" font-weight="600" fill="#f8fafc" text-anchor="middle" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.8))">${escapeXml(node.labelEn)}</text>\n`;
     }
   });
 
   svgContent += `  </g>\n\n  <!-- Pinned Node Information Badges Layer (Rendered with HTML / KaTeX) -->\n  <g id="pinned-node-badges">\n`;
 
-  // Draw Pinned Node Information Badges using foreignObject for full KaTeX math support
+  // Draw Pinned Node Information Badges using foreignObject for full KaTeX math support & tight width
   pinnedNodeIds.forEach(nodeId => {
     const node = nodeMap.get(nodeId);
     if (!node || node.infoBadge?.content === undefined || node.infoBadge.content === '') return;
@@ -490,13 +446,13 @@ export function generateGraphSvg(
 
     const cardBodyHtml = renderCardBodyHtml(badgeRawContent, bodyFontSize);
 
-    // Card foreignObject with full height and KaTeX support
+    // Card foreignObject with tight max-content width and full KaTeX support
     svgContent += `    <foreignObject x="${cardX.toFixed(1)}" y="${cardY.toFixed(1)}" width="${cardWidth.toFixed(1)}" height="${cardHeight.toFixed(1)}" style="overflow: visible;">
-      <div xmlns="http://www.w3.org/1999/xhtml" class="svg-card-overlay" style="width: 100%; min-height: 100%; border: 1.5px solid ${nodeColor}; border-radius: ${(8 * scaleMul).toFixed(1)}px; padding: ${cardPadding.toFixed(1)}px; box-sizing: border-box; overflow: visible;">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="svg-card-overlay" style="border: 1.5px solid ${nodeColor}; border-radius: ${(8 * scaleMul).toFixed(1)}px; padding: ${cardPadding.toFixed(1)}px;">
         <div class="svg-card-header" style="font-size: ${headerFontSize.toFixed(1)}px; color: ${nodeColor}; padding-bottom: ${(4 * scaleMul).toFixed(1)}px; margin-bottom: ${(6 * scaleMul).toFixed(1)}px;">
           ${escapeXml(headerTitle)}
         </div>
-        <div style="font-size: ${bodyFontSize.toFixed(1)}px; overflow: visible;">
+        <div style="font-size: ${bodyFontSize.toFixed(1)}px;">
           ${cardBodyHtml}
         </div>
       </div>
@@ -555,11 +511,11 @@ export function generateGraphSvg(
 
     // Rectangular card foreignObject (rx="0")
     svgContent += `    <foreignObject x="${cardX.toFixed(1)}" y="${cardY.toFixed(1)}" width="${cardWidth.toFixed(1)}" height="${cardHeight.toFixed(1)}" style="overflow: visible;">
-      <div xmlns="http://www.w3.org/1999/xhtml" class="svg-card-overlay" style="width: 100%; min-height: 100%; border: 1.5px solid ${strokeColor}; border-radius: 0px; padding: ${cardPadding.toFixed(1)}px; box-sizing: border-box; overflow: visible;">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="svg-card-overlay" style="border: 1.5px solid ${strokeColor}; border-radius: 0px; padding: ${cardPadding.toFixed(1)}px;">
         <div class="svg-card-header" style="font-size: ${headerFontSize.toFixed(1)}px; color: ${strokeColor}; padding-bottom: ${(4 * scaleMul).toFixed(1)}px; margin-bottom: ${(6 * scaleMul).toFixed(1)}px;">
           ${escapeXml(headerTitle)}
         </div>
-        <div style="font-size: ${bodyFontSize.toFixed(1)}px; overflow: visible;">
+        <div style="font-size: ${bodyFontSize.toFixed(1)}px;">
           ${cardBodyHtml}
         </div>
       </div>
