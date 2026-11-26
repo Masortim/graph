@@ -1,8 +1,8 @@
 {
   "version": "2.4.0",
   "name": "Linear Algebra NSU - Lectures",
-  "createdAt": "2026-10-18T14:33:16.786Z",
-  "updatedAt": "2026-10-18T14:33:16.786Z",
+  "createdAt": "2026-11-26T17:22:29.390Z",
+  "updatedAt": "2026-11-26T17:22:29.390Z",
   "nodes": [
     {
       "id": "sec_2_normal_operators",
@@ -14,10 +14,10 @@
       "chapterId": "chap_1_chapter_08",
       "filePath": "Lectures/Chapter 08/Normal Operators.md",
       "clusterId": "chap_1_chapter_08",
-      "x": 1512.130190803195,
-      "y": 834.3444134296731,
-      "vx": -0.15566920278042062,
-      "vy": -0.09112220653711323,
+      "x": 1498.495299545225,
+      "y": 1018.2869326920525,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -28,9 +28,10 @@
       "isFixed": false,
       "isCustomOrEdited": true,
       "infoBadge": {
-        "content": "Normal operators",
+        "content": "● Adjoint operators ● Matrix of adjoint operator\n● Self-adjoint operators ● Skew-adjoint operators\n● Isometric operators ● Normal operators\n● Spectral portraits 🟦 Complexity 2/10",
         "createdAt": "2026-09-13T06:37:46.317Z",
-        "updatedAt": "2026-09-13T06:37:46.317Z"
+        "updatedAt": "2026-11-26T17:07:34.360Z",
+        "scale": 1
       },
       "sizeLevel": 7,
       "isAssistantProposal": true
@@ -99,10 +100,10 @@
       "chapterId": "chap_1_chapter_08",
       "filePath": "Lectures/Chapter 08/Polar Decomposition.md",
       "clusterId": "chap_1_chapter_08",
-      "x": 950.0265649891019,
-      "y": 1510.7392026167504,
-      "vx": 0.22999447284169056,
-      "vy": 0.23466884728185547,
+      "x": 1180.1460387517511,
+      "y": 1589.2467884087482,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -113,9 +114,10 @@
       "isFixed": false,
       "isCustomOrEdited": true,
       "infoBadge": {
-        "content": "Polar Decomposition",
+        "content": "● Left and right polar decomposition\n● Polar decomposition of nonsingular\nmatrix ● Polar decomposition of singular\nmatrix 🟦 Complexity 4/10",
         "createdAt": "2026-09-13T06:40:12.151Z",
-        "updatedAt": "2026-09-13T06:40:12.151Z"
+        "updatedAt": "2026-11-26T17:19:28.660Z",
+        "scale": 1
       },
       "sizeLevel": 7,
       "isAssistantProposal": true
@@ -232,10 +234,10 @@
       "chapterId": "chap_1_chapter_08",
       "filePath": "Lectures/Chapter 08/Singular Value Decomposition.md",
       "clusterId": "chap_1_chapter_08",
-      "x": 1086.2591543288436,
-      "y": 1299.0797852046346,
-      "vx": 0.11292082954883112,
-      "vy": 0.15604563294276297,
+      "x": 1330.0358729470647,
+      "y": 1216.8283997541698,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -246,9 +248,10 @@
       "isFixed": false,
       "isCustomOrEdited": true,
       "infoBadge": {
-        "content": "Singular Value Decomposition",
+        "content": "● Singular values ● Singular vectors ● Singular\nvalue decomposition ● Geometric interpretation\n🟦 Complexity 10/10",
         "createdAt": "2026-09-13T06:38:51.413Z",
-        "updatedAt": "2026-09-13T06:38:51.413Z"
+        "updatedAt": "2026-11-26T17:16:28.958Z",
+        "scale": 1
       },
       "sizeLevel": 7,
       "isAssistantProposal": true
@@ -342,10 +345,10 @@
       "chapterId": "chap_1_chapter_08",
       "filePath": "Lectures/Chapter 08/Spectral Theorem.md",
       "clusterId": "chap_1_chapter_08",
-      "x": 986.128106838094,
-      "y": 1401.7315255848075,
-      "vx": 0.17906268382927112,
-      "vy": 0.21805403825558842,
+      "x": 1245.8061596479847,
+      "y": 1395.816540514715,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -356,9 +359,10 @@
       "isFixed": false,
       "isCustomOrEdited": true,
       "infoBadge": {
-        "content": "Spectral Theorem",
+        "content": "● Spectral theorem ● Canonical form of\nskew-symmetric operator ● Canonical form\nof orthogonal operator 🟦 Complexity 4/10",
         "createdAt": "2026-09-13T06:38:32.209Z",
-        "updatedAt": "2026-09-13T06:38:32.209Z"
+        "updatedAt": "2026-11-26T17:12:16.117Z",
+        "scale": 1
       },
       "sizeLevel": 7,
       "isAssistantProposal": true
@@ -449,10 +453,10 @@
       "chapterId": "chap_19_chapter_07",
       "filePath": "Lectures/Chapter 07/Euclidean Spaces.md",
       "clusterId": "chap_19_chapter_07",
-      "x": 330.1853595873936,
-      "y": 1678.36801370171,
-      "vx": 0.3401443877390054,
-      "vy": 0.5952053969128418,
+      "x": -5.577238971454301,
+      "y": 1549.779902667541,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -462,7 +466,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Euclidean spaces ● Inner product in Euclidean\nspaces ● 3 Properties of inner product ● Inner\nproduct in linear space of matrices ● Inner product\nin linear space of polynomials  ● Gram matrix\n● Angles and distances ● Orthogonal matrix in\nEuclidean space 🟦 Complexity 3/10",
+        "createdAt": "2026-11-26T16:42:58.976Z",
+        "updatedAt": "2026-11-26T16:43:39.558Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_22_2_gram_matrix",
@@ -525,10 +535,10 @@
       "chapterId": "chap_19_chapter_07",
       "filePath": "Lectures/Chapter 07/Hermitian Spaces.md",
       "clusterId": "chap_19_chapter_07",
-      "x": 238.6240396492102,
-      "y": 1563.0586750169678,
-      "vx": 0.2655987402555109,
-      "vy": 0.6508737630012758,
+      "x": -186.66365715925224,
+      "y": 2088.5999996080222,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -538,7 +548,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Hermitian spaces ● Inner product in Hermitian\nspaces ● 4 Properties of inner product ● Angles\nand distances in Hermitian space ● Diagonalization\nof skew-Hermitian matrix ● Eigenvalues of skew-\nHermitian matrix ● Eigenvalues of unitary matrix\n● Diagonalization of unitary matrix 🟦 Complexity 4/10",
+        "createdAt": "2026-11-26T16:47:48.935Z",
+        "updatedAt": "2026-11-26T16:48:15.166Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_26_2_angles_and_distances",
@@ -629,10 +645,10 @@
       "chapterId": "chap_19_chapter_07",
       "filePath": "Lectures/Chapter 07/Inner Product Space Geometry.md",
       "clusterId": "chap_19_chapter_07",
-      "x": 383.16447892845025,
-      "y": 1460.3359433938356,
-      "vx": 0.2192940056061423,
-      "vy": 0.5639028274460516,
+      "x": 468.08012651306825,
+      "y": 2009.700740262689,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -642,7 +658,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Multidimensional triangle inequality ● Multidimensional\nPythagorean theorem ● Orthogonal projection on a\nsubspace ● Distance between vector and subspace\n● Multidimensional volume ● Orthogonal complement\nto a subspace 🟦 Complexity 5/10",
+        "createdAt": "2026-11-26T17:00:10.785Z",
+        "updatedAt": "2026-11-26T17:21:41.976Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_31_1_orthogonal_complement_to_a_subspace",
@@ -756,10 +778,10 @@
       "chapterId": "chap_19_chapter_07",
       "filePath": "Lectures/Chapter 07/Orthogonalization.md",
       "clusterId": "chap_19_chapter_07",
-      "x": -402.2088957139011,
-      "y": 1286.43280427804,
-      "vx": 0.10890208595073701,
-      "vy": 1.0265630458679775,
+      "x": -796.302190552761,
+      "y": 1116.2684160549823,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -769,7 +791,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Orthogonal basis ● Orthonormal basis\n● Coordinates in orthogonal and orthonormal\nbases ● Gram-Schmidt orthogonalization\n● QR decomposition 🟦 Complexity 4/10",
+        "createdAt": "2026-11-26T16:53:56.568Z",
+        "updatedAt": "2026-11-26T16:54:21.573Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_36_1_orthogonal_basis",
@@ -907,10 +935,10 @@
       "chapterId": "chap_41_chapter_06",
       "filePath": "Lectures/Chapter 06/Matrix Function Review.md",
       "clusterId": "chap_41_chapter_06",
-      "x": 596.1455259207676,
-      "y": 1417.8446942498788,
-      "vx": 0.18117599471118986,
-      "vy": 0.4443762793065656,
+      "x": 572.1706804697061,
+      "y": 1652.9000637378217,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -920,7 +948,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Matrix functions ● Function of diagonalizable matrix\n● Cayley-Hamilton theorem ● Sylvester's formula\n● Buchheim's formula 🟦 Complexity 8/10",
+        "createdAt": "2026-11-26T15:59:58.895Z",
+        "updatedAt": "2026-11-26T16:08:07.590Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_43_1_diagonalizable_matrix",
@@ -1010,10 +1044,10 @@
       "chapterId": "chap_41_chapter_06",
       "filePath": "Lectures/Chapter 06/Matrix Jordan Form.md",
       "clusterId": "chap_41_chapter_06",
-      "x": 179.75480166952013,
-      "y": 1461.5980908862794,
-      "vx": 0.21371955993935693,
-      "vy": 0.6768269555348626,
+      "x": 342.6310769476097,
+      "y": 977.8724139063934,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1023,7 +1057,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Jordan form of a matrix ● Jordan block ● Function of\na Jordan block ● Transforming matrix into the Jordan\nblock ● Jordan basis  ● Calculating function of matrix\nwith single eigenvalue via Jordan block ● Constructing\nJordan form of a matrix ● Calculating function of matrix\nvia its Jordan form 🟦 Complexity 9/10",
+        "createdAt": "2026-11-26T16:16:12.503Z",
+        "updatedAt": "2026-11-26T16:17:17.859Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_47_1_jordan_form_matrix_function",
@@ -1113,10 +1153,10 @@
       "chapterId": "chap_41_chapter_06",
       "filePath": "Lectures/Chapter 06/Matrix Polynomials.md",
       "clusterId": "chap_41_chapter_06",
-      "x": 348.8063253285604,
-      "y": 1556.1110713256064,
-      "vx": 0.25930268116167193,
-      "vy": 0.5776015196991988,
+      "x": 315.706793986845,
+      "y": 1252.8245343379383,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1126,7 +1166,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Matrix polynomials ● Multiple of characteristic polynomial\n● Difference of two polynomials as the multiple of\ncharacteristic polynomial ● Interpolation polynomial of a \nmatrix function ● Interpolation polynomial for matrix with\nthe single eigenvalue ● Interpolation polynomial for 2-by-2\nmatrix with two different eigenvalues ● Interpolation\npolynomial for 3-by-3 matrix with three different eigenvalues\n● Interpolation polynomial for 3-by-3 matrix with two different\neigenvalues ● Method of undetermined coefficients 🟦 Complexity 7/10",
+        "createdAt": "2026-11-26T16:28:48.986Z",
+        "updatedAt": "2026-11-26T16:36:27.848Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_51_1_cayley_hamilton_theorem",
@@ -1202,7 +1248,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Diagonalization ● Diagonalizable matrix ● Diagonalizability\n over real numbers and over complex numbers ● Cryterion\n of diagonalizability ● Eigenvalues of Hermitian matrix\n● Diagonalization of Hermitian matrix ● Diagonalization\n of symmetric matrix 🟦 Complexity 7/10",
+        "createdAt": "2026-11-26T15:54:44.030Z",
+        "updatedAt": "2026-11-26T16:03:01.383Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_55_1_diagonalizability_criterion",
@@ -1302,7 +1354,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Eigenvalues ● Eigenvectors ● Characteristic polynomial\n● Roots of characteristic polynomial ● Multiplicity\n● Algebraic multiplicity ● Finding eigenvectors ● Linear\nindependence of eigenvectors ● Conjugate eigenvectors\n● Eigenspaces ● Geometric multiplicity ● Invariance of\neigenspaces ● Direct sum of eigenspaces 🟦 Complexity 8/10",
+        "createdAt": "2026-11-26T15:50:03.344Z",
+        "updatedAt": "2026-11-26T15:50:59.258Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_60_1_characteristic_polynomial",
@@ -1423,10 +1481,10 @@
       "chapterId": "chap_53_chapter_05",
       "filePath": "Lectures/Chapter 05/Linear Mappings.md",
       "clusterId": "chap_53_chapter_05",
-      "x": -677.0053033313433,
-      "y": 148.0936758316879,
-      "vx": -0.5600401417354438,
-      "vy": 1.1993827067279976,
+      "x": -827.7432271832208,
+      "y": 197.9476662654617,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1436,7 +1494,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Linear mapping ● Property of linearity ● Isomorphism\nas linear mapping ● Invertible mappings ● Inverse\nmapping ● Composition of linear mappings ● Matrix of\nlinear mapping ● Linear mapping matrix transformation\nunder a change of basis 🟦 Complexity 6/10",
+        "createdAt": "2026-11-26T15:32:46.413Z",
+        "updatedAt": "2026-11-26T15:34:32.807Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_67_1_linear_vector_functions",
@@ -1552,10 +1616,10 @@
       "chapterId": "chap_53_chapter_05",
       "filePath": "Lectures/Chapter 05/Linear Operators.md",
       "clusterId": "chap_53_chapter_05",
-      "x": -82.91882270244092,
-      "y": -405.0715170695066,
-      "vx": -0.8918038025417464,
-      "vy": 0.8442011334983163,
+      "x": -164.46211403900966,
+      "y": -503.0718550404029,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1565,7 +1629,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Linear Operator ● The matrix of linear operator\n● Composition of linear operators ● Linear operator\nmatrix change under basis change ● Kernel of linear\noperator ● Image of linear operator ● Dimensions of\nkernel and image of linear operator ● Matrix method\nof finding kernel and image of linear operator\n● Invariant subspace ● Restriction of the linear \noperator to invariant subspace 🟦 Complexity 7/10",
+        "createdAt": "2026-11-26T15:40:50.666Z",
+        "updatedAt": "2026-11-26T15:41:37.478Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_72_1_linear_operator_matrix",
@@ -1657,10 +1727,10 @@
       "chapterId": "chap_76_chapter_04",
       "filePath": "Lectures/Chapter 04/Determinant Applications.md",
       "clusterId": "chap_76_chapter_04",
-      "x": 62.87621732786251,
-      "y": 1472.6302173754718,
-      "vx": 0.220367893156643,
-      "vy": 0.7550967223680689,
+      "x": -263.95008499253913,
+      "y": 1272.3325512355034,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1670,7 +1740,13 @@
       "deletedEdgeKeys": [],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Determinant applications ● Solving systems of linear\nequations ● Calculating inverse matrices ● Determining\nthe linear independence of vectors ● Determining rank\nof a matrix ● Method of bordering minors ● Positive-\ndefiniteness of a matrix ● Sylvester's Criterion\n🟦 Complexity 5/10",
+        "createdAt": "2026-11-26T15:29:13.213Z",
+        "updatedAt": "2026-11-26T15:29:30.164Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_79_2_inverse_matrices",
@@ -1759,10 +1835,10 @@
       "chapterId": "chap_76_chapter_04",
       "filePath": "Lectures/Chapter 04/Determinant Calculation.md",
       "clusterId": "chap_76_chapter_04",
-      "x": -105.55227620985237,
-      "y": 1471.1124586652845,
-      "vx": 0.21741138276349084,
-      "vy": 0.8483556054134762,
+      "x": -456.4291850485151,
+      "y": 1657.2907513474554,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1776,9 +1852,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Determinant calculation ● Determinant of a transposed matrix ● Interchanging rows/columns ● Identical rows/columns ● Sum of determinants ● Factoring a scalar out of the determinant ● Adding a row/column multiplied by a scalar to another row/column ● Determinant of a matrix product ● Determinant of a matrix multiplied by a scalar ● Determinant of an inverse matrix ● Determinant of a block-diagonal matrix\n\n🟦 Complexity 10/10",
+        "content": "● Determinant calculation ● Determinant of\na transposed matrix ● Interchanging rows/columns\n● Identical rows/columns ● Sum of determinants\n● Factoring a scalar out of the determinant ● Adding\na row/column multiplied by a scalar to another\nrow/column ● Determinant of a matrix product\n● Determinant of a matrix multiplied by a scalar\n● Determinant of an inverse matrix ● Determinant\nof a block-diagonal matrix 🟦 Complexity 7/10",
         "createdAt": "2030-10-01T20:13:37.490Z",
-        "updatedAt": "2030-10-01T20:14:03.973Z",
+        "updatedAt": "2026-11-26T15:19:14.497Z",
         "scale": 1
       }
     },
@@ -1975,10 +2051,10 @@
       "chapterId": "chap_76_chapter_04",
       "filePath": "Lectures/Chapter 04/Determinants.md",
       "clusterId": "chap_76_chapter_04",
-      "x": -262.4989834099196,
-      "y": 1388.0251279566132,
-      "vx": 0.1679172928365645,
-      "vy": 0.9432358227660911,
+      "x": -591.6847688716333,
+      "y": 1381.5774458618682,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -1990,9 +2066,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Matrix determinant ● Determinant of order 2 ● Equation of a Line ● Determinant of order 3 ● Equation of a plane ● Cross product ● Triple product ● Permutations and inversions ● Computing the number of inversions ● Combinatorial definition ● Determinant of a triangular matrix ● Determinant of a matrix with zero row/column\n\n🟦 Complexity 8/10",
+        "content": "● Matrix determinant ● Determinant of order 2\n● Equation of a Line ● Determinant of order 3\n● Equation of a plane ● Cross product ● Triple \nproduct ● Permutations and inversions ● Computing\nthe number of inversions ● Combinatorial definition\n● Determinant of a triangular matrix ● Determinant of\na matrix with zero row/column 🟦 Complexity 5/10",
         "createdAt": "2030-10-01T20:09:07.159Z",
-        "updatedAt": "2030-10-01T20:09:27.879Z",
+        "updatedAt": "2026-11-26T15:17:43.567Z",
         "scale": 1
       }
     },
@@ -2134,10 +2210,10 @@
       "chapterId": "chap_76_chapter_04",
       "filePath": "Lectures/Chapter 04/Matrix Element Cofactor.md",
       "clusterId": "chap_76_chapter_04",
-      "x": 627.4786590947855,
-      "y": 1606.806582076914,
-      "vx": 0.29414300886373485,
-      "vy": 0.42273806676352604,
+      "x": 495.1541029721606,
+      "y": 1832.6054112320946,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -2149,7 +2225,13 @@
       ],
       "isFixed": false,
       "isCustomOrEdited": true,
-      "sizeLevel": 7
+      "sizeLevel": 7,
+      "infoBadge": {
+        "content": "● Minor of matrix ● Cofactor of matrix element\n● Expansion of the determinant along row/column\n● High order Determinants 🟦 Complexity 6/10",
+        "createdAt": "2026-11-26T15:23:25.813Z",
+        "updatedAt": "2026-11-26T15:23:25.813Z",
+        "scale": 1
+      }
     },
     {
       "id": "subsec_98_1_minor_concept",
@@ -2263,10 +2345,10 @@
       "chapterId": "chap_102_chapter_03",
       "filePath": "Lectures/Chapter 03/Coordinate System Transformation.md",
       "clusterId": "chap_102_chapter_03",
-      "x": 213.9457571437262,
-      "y": -726.6927212688797,
-      "vx": -1.0759027413290567,
-      "vy": 0.6673550616292234,
+      "x": 420.2876360759377,
+      "y": -710.0294108667077,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -2278,9 +2360,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Coordinate system transformation ● Change of coordinates ● Change-of-coordinates matrix ● Transformed vector and transformed coordinates ● Translation ● Dilation and contraction ● Expansion and compression ● Reflection ● Rotation ● Change-of-coordinates linearity ● Change-of-coordinate composition\n\n🟦 Complexity 7/10",
+        "content": "● Coordinate system transformation ● Change of \ncoordinates ● Change-of-coordinates matrix\n● Transformed vector and transformed coordinates\n● Translation ● Dilation and contraction ● Expansion\nand compression ● Reflection ● Rotation ● Change-of-\ncoordinates linearity ● Change-of-coordinate \ncomposition 🟦 Complexity 3/10",
         "createdAt": "2030-10-01T19:52:50.364Z",
-        "updatedAt": "2030-10-01T19:53:15.069Z",
+        "updatedAt": "2026-11-26T15:10:49.990Z",
         "scale": 1
       }
     },
@@ -2512,10 +2594,10 @@
       "chapterId": "chap_102_chapter_03",
       "filePath": "Lectures/Chapter 03/Matrix Quadratic Forms.md",
       "clusterId": "chap_102_chapter_03",
-      "x": 253.73299704868052,
-      "y": -558.8015358219102,
-      "vx": -0.9736531968009856,
-      "vy": 0.6417858451803934,
+      "x": -130.46026451141523,
+      "y": -769.0858223919207,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -2527,9 +2609,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Quadratic form matrix ● Transformation of a quadratic form matrix ● Applying row-echelon form ● Matrix form of Lagrange's method ● Quadratic curve equation classification ● Quadric surface equation classification\n\n🟦 Complexity 9/10",
+        "content": "● Quadratic form matrix ● Transformation of\na quadratic form matrix ● Applying row-echelon form\n● Matrix form of Lagrange's method ● Quadratic curve\nequation classification ● Quadric surface equation\nclassification 🟦 Complexity 6/10",
         "createdAt": "2030-10-01T20:04:18.232Z",
-        "updatedAt": "2030-10-01T20:04:59.063Z",
+        "updatedAt": "2026-11-26T15:16:23.953Z",
         "scale": 1
       }
     },
@@ -2595,10 +2677,10 @@
       "chapterId": "chap_102_chapter_03",
       "filePath": "Lectures/Chapter 03/Quadratic Forms.md",
       "clusterId": "chap_102_chapter_03",
-      "x": 1167.8766831294795,
-      "y": -311.49787654508697,
-      "vx": -0.8314408332767951,
-      "vy": 0.10578927181040443,
+      "x": 1141.8225685900936,
+      "y": -283.96764998540533,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -2610,9 +2692,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Quadratic forms ● Quadratic form transformation ● Lagrange's method ● Diagonal form ● Normal form ● Equivalent quadratic forms ● Rank of a quadratic form ● Positive inertia index ● Negative inertia index ● Positive-definiteness of a symmetric matrix\n\n🟦 Complexity 8/10",
+        "content": "● Quadratic forms ● Quadratic form transformation\n● Lagrange's method ● Diagonal form ● Normal form\n● Equivalent quadratic forms ● Rank of a quadratic\nform ● Positive and negative inertia indexes ● Positive-\ndefiniteness of a symmetric matrix 🟦 Complexity 5/10",
         "createdAt": "2030-10-01T20:01:12.690Z",
-        "updatedAt": "2030-10-01T20:01:32.412Z",
+        "updatedAt": "2026-11-26T15:13:30.082Z",
         "scale": 1
       }
     },
@@ -2756,10 +2838,10 @@
       "chapterId": "chap_102_chapter_03",
       "filePath": "Lectures/Chapter 03/Transition Matrix.md",
       "clusterId": "chap_102_chapter_03",
-      "x": 1020.6210615673441,
-      "y": -470.3118627816274,
-      "vx": -0.9253246086357295,
-      "vy": 0.18774972703598972,
+      "x": 1034.9773592049992,
+      "y": -659.9044978218486,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -2771,9 +2853,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Transition matrix ● Transition matrix construction ● Transition matrix in matrix-vector constructions ● Classical coordinate systems ● Polar, cylindrical and spherical coordinate systems ● Geoscience coordinate systems ● Geodetic systems ● Geocentric coordinates ● Transformations between local coordinate systems\n\n🟦 Complexity 7/10",
+        "content": "● Transition matrix ● Transition matrix construction\n● Transition matrix in matrix-vector constructions\n● Classical coordinate systems ● Polar, cylindrical and\nspherical coordinate systems ● Geoscience coordinate\nsystems ● Geodetic systems ● Geocentric coordinates\n● Transformations between local coordinate systems\n🟦 Complexity 4/10",
         "createdAt": "2030-10-01T19:57:25.916Z",
-        "updatedAt": "2030-10-01T19:57:25.916Z",
+        "updatedAt": "2026-11-26T15:11:52.844Z",
         "scale": 1
       }
     },
@@ -2910,9 +2992,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Inverse matrix ● Inverse matrix of matrix product ● Inverse matrix computing method ● Inverse matrix of a block-diagonal matrix ● Nonsingular matrix ● Inverse matrix in matrix-vector equations ● Inverse matrix in the systems of linear equations\n\n🟦 Complexity 6/10",
+        "content": "● Inverse matrix ● Inverse matrix of matrix product\n ● Inverse matrix computing method ● Inverse matrix\nof a block-diagonal matrix ● Nonsingular matrix\n● Inverse matrix in matrix-vector equations ● Inverse\nmatrix in linear equation systems 🟦 Complexity 3/10",
         "createdAt": "2030-10-01T19:38:51.387Z",
-        "updatedAt": "2030-10-01T19:39:24.332Z",
+        "updatedAt": "2026-11-26T15:07:08.282Z",
         "scale": 1
       }
     },
@@ -3027,9 +3109,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Matrix addition and scalar multiplication ● MAtrix multiplication ● Commuting and non-commuting matrices ● Associativity ● Distributivity ● Matrix transposition ● Matrix conjugate transposition ● Transposed vector ● Polynomial of a square matrix ● Matrix function ● Function of a diagonal matrix ● Taylor series of a square matrix ● Nilpotent matrix\n\n🟦 Complexity 6/10",
+        "content": "● Matrix addition and scalar multiplication ● Matrix\nmultiplication ● Commuting and non-commuting\nmatrices ● Associativity ● Distributivity ● Matrix\ntransposition ● Matrix conjugate transposition\n● Transposed vector ● Polynomial of a square matrix\n● Matrix function ● Function of a diagonal matrix\n● Taylor series of a square matrix ● Nilpotent matrix\n🟦 Complexity 4/10",
         "createdAt": "2030-10-01T19:25:13.674Z",
-        "updatedAt": "2030-10-01T19:41:37.594Z",
+        "updatedAt": "2026-11-26T15:04:28.060Z",
         "scale": 1
       }
     },
@@ -3292,10 +3374,10 @@
       "chapterId": "chap_129_chapter_02",
       "filePath": "Lectures/Chapter 02/Matrix-Vector Constructions.md",
       "clusterId": "chap_129_chapter_02",
-      "x": 1283.879729660748,
-      "y": 419.5152128427035,
-      "vx": -0.3953414248360774,
-      "vy": 0.03287543164772018,
+      "x": 1236.9790621658335,
+      "y": 370.1381836619708,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -3307,9 +3389,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Matrix-vector constuctions ● Systems of linear equations ● Vector transformation ● Standard inner product ● General inner product ● Quadratic curves ● Quadric surfaces ● Quadratic forms ● Sequence of vector transformations ● Matrix tranformation under a change of basis\n\n🟦 Complexity 4/10",
+        "content": "● Matrix-vector constuctions ● Systems of linear\nequations ● Vector transformation ● Standard inner\nproduct ● General inner product ● Quadratic curves\n● Quadric surfaces ● Quadratic forms ● Sequence of\nvector transformations ● Matrix transformation under\na change of basis 🟦 Complexity 2/10",
         "createdAt": "2030-10-01T19:34:02.975Z",
-        "updatedAt": "2030-10-01T19:34:32.685Z",
+        "updatedAt": "2026-11-26T15:05:28.804Z",
         "scale": 1
       }
     },
@@ -3388,9 +3470,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Types of matrices ● Diagonal matrix ● Block-diagonal matrix ● Triangular matrix ● Lower triangular matrix ● Upper triangular matrix ● Symmetric matrix ● Hermitian matrix ● Skew symmetric matrix ● Skew-Hermitian matrix ● Orthogonal matrix ● Unitary matrix ● Normal matrix ● Positive-definite matrix\n\n🟦 Complexity 4/10",
+        "content": "● Types of matrices ● Diagonal matrix ● Block-diagonal\nmatrix ● Triangular matrix ● Lower triangular matrix\n● Upper triangular matrix ● Symmetric matrix\n● Hermitian matrix ● Skew symmetric matrix\n● Skew-Hermitian matrix ● Orthogonal matrix\n● Unitary matrix ● Normal matrix ● Positive-definite\nmatrix 🟦 Complexity 3/10",
         "createdAt": "2030-10-01T19:47:01.645Z",
-        "updatedAt": "2030-10-01T19:47:22.535Z",
+        "updatedAt": "2026-11-26T15:08:19.768Z",
         "scale": 1
       }
     },
@@ -3662,10 +3744,10 @@
       "chapterId": "chap_165_chapter_01",
       "filePath": "Lectures/Chapter 01/Linear Combinations.md",
       "clusterId": "chap_165_chapter_01",
-      "x": -234.68266783195938,
-      "y": -154.01764243931993,
-      "vx": -0.7415620488085277,
-      "vy": 0.9352740480550157,
+      "x": -236.50816598398433,
+      "y": -149.70312407219382,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -3677,9 +3759,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Linear combination ● Linear independence ● Basis \n● Coordinates ● Dimension ● Carteisan coordinate system \n● Affinne coordinate system ● Linear span ● Linear subspace \n🟦 Complexity 6/10",
+        "content": "● Linear combination ● Linear independence ● Basis\n ● Coordinates ● Dimension ● Carteisan coordinate\n system ● Affinne coordinate system ● Linear span\n ● Linear subspace 🟦 Complexity 4/10",
         "createdAt": "2030-09-28T23:24:10.257Z",
-        "updatedAt": "2026-10-18T14:30:32.323Z",
+        "updatedAt": "2026-11-26T14:54:36.972Z",
         "scale": 1
       }
     },
@@ -3823,10 +3905,10 @@
       "chapterId": "chap_165_chapter_01",
       "filePath": "Lectures/Chapter 01/Linear Equation Systems.md",
       "clusterId": "chap_165_chapter_01",
-      "x": -518.674799245784,
-      "y": 63.19425332776232,
-      "vx": -0.6105362493840726,
-      "vy": 1.1017938592026066,
+      "x": -838.0355203182172,
+      "y": -76.51348400110845,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -3840,9 +3922,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "●Linear space of linear equations ● Matrix of \na system of linear equations ● Rank of a matrix \n● Basis of a linear span ● Row-echelon form \n● Solving a system of linear equations via row-echelon \nform ● Solution space 🟦 Complexity 8/10",
+        "content": "●Linear space of linear equations ● Matrix of\n a system of linear equations ● Rank of a matrix\n ● Basis of a linear span ● Row-echelon form of a\n matrix ● Solving a system of linear equations via \nrow-echelon form of its matrix ● Solution space\n🟦 Complexity 4/10",
         "createdAt": "2030-09-28T23:29:11.946Z",
-        "updatedAt": "2026-10-18T14:31:57.973Z",
+        "updatedAt": "2026-11-26T15:00:24.199Z",
         "scale": 1
       }
     },
@@ -3970,10 +4052,10 @@
       "chapterId": "chap_165_chapter_01",
       "filePath": "Lectures/Chapter 01/Linear Spaces.md",
       "clusterId": "chap_165_chapter_01",
-      "x": -239.34966559458746,
-      "y": 520.2406295066788,
-      "vx": -0.33858007236344684,
-      "vy": 0.9393961729175976,
+      "x": -240.56977012075725,
+      "y": 64.26858801045786,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -3987,9 +4069,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Vector ● Scalar ● Linear space ● Addition ● Scalar multiplication \n● Linear space of matrices ● Isomorphism ● Polynomial ● Root \n● Multiplicity ● Linear space of polynomials ● Complex numbers \n● Imaginary part ● Real part ● Imaginary unit ● Complex conjugate \n● Complex operations ● Trigonometric form \n● Linear space over complex numbers 🟦 Complexity 7/10",
+        "content": "● Vector ● Scalar ● Linear space ● Addition ● Scalar multiplication\n ● Linear space of matrices ● Isomorphism ● Polynomial ● Root\n ● Multiplicity ● Linear space of polynomials ● Complex numbers\n ● Imaginary part ● Real part ● Imaginary unit ● Complex conjugate\n ● Complex operations ● Trigonometric form ● Linear space over\n complex numbers 🟦 Complexity 5/10",
         "createdAt": "2030-09-28T23:20:25.100Z",
-        "updatedAt": "2026-10-18T14:28:34.272Z",
+        "updatedAt": "2026-11-26T14:55:26.482Z",
         "scale": 1
       }
     },
@@ -4167,10 +4249,10 @@
       "chapterId": "chap_165_chapter_01",
       "filePath": "Lectures/Chapter 01/Linear Subspaces.md",
       "clusterId": "chap_165_chapter_01",
-      "x": -368.22799564394586,
-      "y": -238.89188273477882,
-      "vx": -0.7904447377852792,
-      "vy": 1.0140584891815674,
+      "x": -748.4142838647244,
+      "y": -357.8359428936188,
+      "vx": 0,
+      "vy": 0,
       "radius": 48,
       "baseRadius": 48,
       "weight": 10,
@@ -4184,9 +4266,9 @@
       "isCustomOrEdited": true,
       "sizeLevel": 7,
       "infoBadge": {
-        "content": "● Linear subspaces ● Homogenious system \nof linear equations ● Subsets and linear subspaces   \n● Subspaces of matrices and polynomials \n● Subspace operations ● Intersection ● Union \n● Sum ● Direct sum ● Cartesian product \n● Linear span of basis vectors ● Invariant subspace\n🟦 Complexity 8/10",
+        "content": "● Linear subspaces ● Homogenious system of \nlinear equations ● Subsets and linear subspaces\n ● Subspaces of matrices and polynomials ● Subspace\noperations ● Intersection ● Union ● Sum ● Direct sum\n● Cartesian product ● Linear span of basis vectors\n ● Invariant subspace 🟦 Complexity 6/10",
         "createdAt": "2030-10-01T19:14:52.213Z",
-        "updatedAt": "2026-10-18T14:32:52.795Z",
+        "updatedAt": "2026-11-26T15:01:43.710Z",
         "scale": 1
       }
     },
@@ -6368,9 +6450,9 @@
       "deletedEdgeKeys": [],
       "isCustomOrEdited": true,
       "infoBadge": {
-        "content": "● Systems of linear equations and their interpretations\n ● Course review ● Knowledge graph 🟦 Complexity: 2/10\n\n🟨Gao Hongrui 🟨 \nHere is the system of equations I constructed: \n$$\\left \\{ \\begin{array}{l}2x+y=5\\\\x-y=1 \\end{array}\\right .$$\n**Linear combination of vectors**\n$$ x\\begin{pmatrix}2\\\\ 1\\end{pmatrix}+y\\begin{pmatrix}1\\\\ -1\\end{pmatrix}=\\begin{pmatrix}5\\\\ 1\\end{pmatrix} $$\n我认为这是是向量和更普遍的写法，\n换了一种写向量的形式，他是竖过来用矩阵写的向量，\nx,y依旧表示两个参数，用这两个参数来对向量进行缩放再相加，\n得到目标向量，这就是向量的线性组合。\nI think this is a more general form of vector addition,\n just using a different way to represent vectors. \nHere the vectors are written vertically as column vectors, \nand $x$ and $y$ are still two scalars used \nto scale the vectors before adding them together \nto obtain the target vector. This is the linear\n combination of vectors.\n**Matrix**\n$$ \\begin{pmatrix}2 & 1\\\\ 1 & -1\\end{pmatrix}\\begin{pmatrix}x\\\\ y\\end{pmatrix}=\\begin{pmatrix}5\\\\ 1\\end{pmatrix} $$\n这是把方程组写成了矩阵的形式，将方程组视为一个矩阵\n$A$ 与未知向量 $x$ 的乘法运算。\n它代表了通过矩阵运算将未知向量映射为已知结果向量的关系。\nThis form views the system as a multiplication operation \nbetween a matrix $A$ and an unknown vector $x$. \nIt represents the relationship where the unknown vector \nis mapped to a known result vector through matrix operation.\n**Vector transformation**\n$$ A=\\begin{pmatrix}2 & 1\\\\ 1 & -1\\end{pmatrix},\\quad T:\\, \\begin{pmatrix}x\\\\ y\\end{pmatrix}\\longrightarrow\\begin{pmatrix}5\\\\ 1\\end{pmatrix} $$\nT代表一种转换方式，就像函数的f(x),我把它理解成一个机器，\n它的运行代码就是A，你给他喂食了一个$\\begin{pmatrix}x\\\\ y\\end{pmatrix}$ \n他吐出来了一个 $\\begin{pmatrix}5\\\\ 1\\end{pmatrix}$，\n那我们就可以根据这个来知道给他喂了什么。\n$T$ represents a transformation, much like the \n$f$ in a function $f(x)$. I understand it as a \nmachine whose underlying code is the matrix $A$ . \nYou feed it a vector $\\begin{pmatrix}x\\\\ y\\end{pmatrix}$ , and it spits out \na vector $\\begin{pmatrix}5\\\\ 1\\end{pmatrix}$. Based on this output, we can \nthen deduce what was fed into it. 🟩 It is possible \nonly for isomorphism-type transformation. 🟩 \n",
+        "content": "● Systems of linear equations and their interpretations\n ● Course review ● Knowledge graph 🟦 Complexity: 1/10\n\n🟨Gao Hongrui 🟨 \nHere is the system of equations I constructed: \n$$\\left \\{ \\begin{array}{l}2x+y=5\\\\x-y=1 \\end{array}\\right .$$\n**Linear combination of vectors**\n$$ x\\begin{pmatrix}2\\\\ 1\\end{pmatrix}+y\\begin{pmatrix}1\\\\ -1\\end{pmatrix}=\\begin{pmatrix}5\\\\ 1\\end{pmatrix} $$\n我认为这是是向量和更普遍的写法，\n换了一种写向量的形式，他是竖过来用矩阵写的向量，\nx,y依旧表示两个参数，用这两个参数来对向量进行缩放再相加，\n得到目标向量，这就是向量的线性组合。\nI think this is a more general form of vector addition,\n just using a different way to represent vectors. \nHere the vectors are written vertically as column vectors, \nand $x$ and $y$ are still two scalars used \nto scale the vectors before adding them together \nto obtain the target vector. This is the linear\n combination of vectors.\n**Matrix**\n$$ \\begin{pmatrix}2 & 1\\\\ 1 & -1\\end{pmatrix}\\begin{pmatrix}x\\\\ y\\end{pmatrix}=\\begin{pmatrix}5\\\\ 1\\end{pmatrix} $$\n这是把方程组写成了矩阵的形式，将方程组视为一个矩阵\n$A$ 与未知向量 $x$ 的乘法运算。\n它代表了通过矩阵运算将未知向量映射为已知结果向量的关系。\nThis form views the system as a multiplication operation \nbetween a matrix $A$ and an unknown vector $x$. \nIt represents the relationship where the unknown vector \nis mapped to a known result vector through matrix operation.\n**Vector transformation**\n$$ A=\\begin{pmatrix}2 & 1\\\\ 1 & -1\\end{pmatrix},\\quad T:\\, \\begin{pmatrix}x\\\\ y\\end{pmatrix}\\longrightarrow\\begin{pmatrix}5\\\\ 1\\end{pmatrix} $$\nT代表一种转换方式，就像函数的f(x),我把它理解成一个机器，\n它的运行代码就是A，你给他喂食了一个$\\begin{pmatrix}x\\\\ y\\end{pmatrix}$ \n他吐出来了一个 $\\begin{pmatrix}5\\\\ 1\\end{pmatrix}$，\n那我们就可以根据这个来知道给他喂了什么。\n$T$ represents a transformation, much like the \n$f$ in a function $f(x)$. I understand it as a \nmachine whose underlying code is the matrix $A$ . \nYou feed it a vector $\\begin{pmatrix}x\\\\ y\\end{pmatrix}$ , and it spits out \na vector $\\begin{pmatrix}5\\\\ 1\\end{pmatrix}$. Based on this output, we can \nthen deduce what was fed into it. 🟩 It is possible \nonly for isomorphism-type transformation. 🟩 \n",
         "createdAt": "2030-10-01T19:08:09.767Z",
-        "updatedAt": "2026-10-18T14:17:36.291Z",
+        "updatedAt": "2026-11-26T14:52:44.839Z",
         "scale": 1
       }
     }
