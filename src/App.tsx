@@ -25,6 +25,43 @@ import { EdgeSettingsModal } from './components/EdgeSettingsModal';
 import { LocalGraphModal } from './components/LocalGraphModal';
 import { SaveProposalModal } from './components/SaveProposalModal';
 import masterGraphData from './data/masterGraph.json';
+import graphSnapshotJson from '../ActualGraph/graph.json';
+
+// The full graph snapshot (ActualGraph/graph.json) is bundled into the app, so
+// the very first rendered frame already contains every node — instead of
+// briefly showing the small 15-node fallback while a runtime fetch is pending.
+interface BundledGraphSnapshot {
+  name?: string;
+  settings?: Partial<GraphSettings>;
+  nodes?: GraphNode[];
+  edges?: GraphEdge[];
+  snapshotNodes?: GraphNode[];
+  snapshotEdges?: GraphEdge[];
+}
+
+function readBundledGraphSnapshot(): {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  name?: string;
+  settings?: Partial<GraphSettings>;
+} | null {
+  const data = graphSnapshotJson as unknown as BundledGraphSnapshot;
+  // Master exports use `nodes`/`edges`; proposal exports use `snapshotNodes`/`snapshotEdges`.
+  const snapshotNodes = Array.isArray(data?.nodes) ? data.nodes : data?.snapshotNodes;
+  const snapshotEdges = Array.isArray(data?.edges) ? data.edges : data?.snapshotEdges;
+  if (Array.isArray(snapshotNodes) && snapshotNodes.length > 0 && Array.isArray(snapshotEdges)) {
+    return { nodes: snapshotNodes, edges: snapshotEdges, name: data.name, settings: data.settings };
+  }
+  return null;
+}
+
+const bundledGraph = readBundledGraphSnapshot();
+
+const initialGraphNodes = applySectionCoordinates(
+  bundledGraph?.nodes ?? (masterGraphData.nodes as GraphNode[]),
+  DEFAULT_SECTION_COORDINATES_TEXT
+);
+const initialGraphEdges = bundledGraph?.edges ?? (masterGraphData.edges as GraphEdge[]);
 
 function detectModeFromUrl(): AppMode {
   const hash = window.location.hash.toLowerCase();
@@ -42,18 +79,17 @@ export function App() {
   // Section Coordinates State
   const [sectionCoordinatesText, setSectionCoordinatesText] = useState<string>(DEFAULT_SECTION_COORDINATES_TEXT);
 
-  // Initialize nodes and edges
-  const [nodes, setNodes] = useState<GraphNode[]>(() => {
-    const rawNodes = (masterGraphData.nodes || []) as GraphNode[];
-    return applySectionCoordinates(rawNodes, DEFAULT_SECTION_COORDINATES_TEXT);
-  });
-  const [edges, setEdges] = useState<GraphEdge[]>(() => (masterGraphData.edges || []) as GraphEdge[]);
+  // Initialize nodes and edges — from the bundled full graph snapshot right away
+  const [nodes, setNodes] = useState<GraphNode[]>(() => initialGraphNodes);
+  const [edges, setEdges] = useState<GraphEdge[]>(() => initialGraphEdges);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const [vaultName, setVaultName] = useState<string>(masterGraphData.vaultName || 'Linear Algebra NSU');
+  const vaultName = bundledGraph?.name
+    ? bundledGraph.name.replace('Linear Algebra NSU - ', '')
+    : masterGraphData.vaultName || 'Linear Algebra NSU';
 
-  // Master Graph Baseline
-  const [masterNodes, setMasterNodes] = useState<GraphNode[]>(() => (masterGraphData.nodes || []) as GraphNode[]);
-  const [masterEdges, setMasterEdges] = useState<GraphEdge[]>(() => (masterGraphData.edges || []) as GraphEdge[]);
+  // Master Graph Baseline (static: the snapshot itself never changes at runtime)
+  const masterNodes = initialGraphNodes;
+  const masterEdges = initialGraphEdges;
 
   // Assistant Proposal Export Modal
   const [isSaveProposalModalOpen, setIsSaveProposalModalOpen] = useState(false);
@@ -97,6 +133,7 @@ export function App() {
     showLabels: true,
     physicsRunning: true,
     fixSections: true, // Default to true so sections stay locked at coordinates
+    ...(bundledGraph?.settings),
   });
 
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -233,64 +270,9 @@ export function App() {
   const resetViewFnRef = useRef<(() => void) | null>(null);
   const canvasFocusFnRef = useRef<((target: { nodeId?: string; edgeId?: string }) => void) | null>(null);
 
-  // Dynamic check for newly committed ActualGraph/graph.json
-  // Runs once on startup: later `sectionCoordinatesText` changes only re-apply
-  // coordinates to the current nodes and must not reload (and thus reset) the graph.
-  const graphLoadedRef = useRef(false);
-  useEffect(() => {
-    const loadMasterGraph = async () => {
-      if (graphLoadedRef.current) return;
-      // `ActualGraph/graph.json` lives at the repository root (served by the Vite
-      // dev server only), while `ActualGraph/graph_last.json` is the copy inside
-      // `public/` that ships with the production build (GitHub Pages).
-      const candidates = [
-        './ActualGraph/graph.json',
-        'ActualGraph/graph.json',
-        `${import.meta.env.BASE_URL}ActualGraph/graph.json`,
-        './ActualGraph/graph_last.json',
-        'ActualGraph/graph_last.json',
-        `${import.meta.env.BASE_URL}ActualGraph/graph_last.json`,
-      ];
-
-      for (const url of candidates) {
-        try {
-          const response = await fetch(url);
-          if (response.ok) {
-            const data = await response.json();
-            // Master exports use `nodes`/`edges`; assistant proposal exports
-            // (the actual graph snapshot) use `snapshotNodes`/`snapshotEdges`.
-            const rawNodes = Array.isArray(data?.nodes) ? data.nodes : data?.snapshotNodes;
-            const rawEdges = Array.isArray(data?.edges) ? data.edges : data?.snapshotEdges;
-            if (Array.isArray(rawNodes) && Array.isArray(rawEdges) && rawNodes.length > 0) {
-              graphLoadedRef.current = true;
-              const nodesWithCoords = applySectionCoordinates(rawNodes, sectionCoordinatesText);
-              setNodes(nodesWithCoords);
-              setEdges(rawEdges);
-              setMasterNodes(nodesWithCoords);
-              setMasterEdges(rawEdges);
-              if (data.name) {
-                setVaultName(data.name.replace('Linear Algebra NSU - ', ''));
-              }
-              if (data.settings) {
-                setSettings(prev => ({ ...prev, ...data.settings }));
-              }
-              // The canvas already fitted the small fallback graph on mount;
-              // re-fit once the full graph has been applied so the whole
-              // 200+ node picture is visible (delay beats the mount fit timer).
-              setTimeout(() => {
-                fitGraphFnRef.current?.();
-              }, 350);
-              break;
-            }
-          }
-        } catch {
-          // Continue to next candidate
-        }
-      }
-    };
-
-    loadMasterGraph();
-  }, [sectionCoordinatesText]);
+  // NOTE: the graph itself is loaded from the bundled ActualGraph/graph.json
+  // snapshot (see module scope above), so it is present on the very first frame.
+  // The section coordinates file is still applied at runtime below.
 
   // Update edge styling & info badge (Assistant mode)
   const handleUpdateEdge = (

@@ -1,5 +1,5 @@
 import defaultGraphConfig from '../data/graphConfig.json';
-import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useRef, useEffect, useLayoutEffect, useState, useCallback, useMemo } from 'react';
 import type { GraphNode, GraphEdge, GraphSettings } from '../types/graph';
 import { ForceAtlas2Simulation, type PhysicsParams } from '../utils/forceAtlas2';
 import { tokenizeLine, BADGE_SQUARE_COLORS } from '../utils/badgeFormatter';
@@ -311,6 +311,13 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     if (triggerZoomInRef) triggerZoomInRef.current = () => zoomByFactor(1.25);
     if (triggerZoomOutRef) triggerZoomOutRef.current = () => zoomByFactor(0.8);
   }, [setCanvasResetFn, setCanvasFitFn, setCanvasFocusFn, triggerZoomInRef, triggerZoomOutRef, resetView, fitGraphToView, zoomByFactor, focusOnTarget]);
+
+  // Fit the graph before the first paint so the whole picture is already
+  // visible on the very first rendered frame (the default transform would
+  // otherwise briefly show a zoomed-in corner of the graph).
+  useLayoutEffect(() => {
+    fitGraphToView();
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
