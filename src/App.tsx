@@ -234,12 +234,22 @@ export function App() {
   const canvasFocusFnRef = useRef<((target: { nodeId?: string; edgeId?: string }) => void) | null>(null);
 
   // Dynamic check for newly committed ActualGraph/graph.json
+  // Runs once on startup: later `sectionCoordinatesText` changes only re-apply
+  // coordinates to the current nodes and must not reload (and thus reset) the graph.
+  const graphLoadedRef = useRef(false);
   useEffect(() => {
     const loadMasterGraph = async () => {
+      if (graphLoadedRef.current) return;
+      // `ActualGraph/graph.json` lives at the repository root (served by the Vite
+      // dev server only), while `ActualGraph/graph_last.json` is the copy inside
+      // `public/` that ships with the production build (GitHub Pages).
       const candidates = [
         './ActualGraph/graph.json',
         'ActualGraph/graph.json',
         `${import.meta.env.BASE_URL}ActualGraph/graph.json`,
+        './ActualGraph/graph_last.json',
+        'ActualGraph/graph_last.json',
+        `${import.meta.env.BASE_URL}ActualGraph/graph_last.json`,
       ];
 
       for (const url of candidates) {
@@ -247,18 +257,29 @@ export function App() {
           const response = await fetch(url);
           if (response.ok) {
             const data = await response.json();
-            if (data && Array.isArray(data.nodes) && Array.isArray(data.edges) && data.nodes.length > 0) {
-              const nodesWithCoords = applySectionCoordinates(data.nodes, sectionCoordinatesText);
+            // Master exports use `nodes`/`edges`; assistant proposal exports
+            // (the actual graph snapshot) use `snapshotNodes`/`snapshotEdges`.
+            const rawNodes = Array.isArray(data?.nodes) ? data.nodes : data?.snapshotNodes;
+            const rawEdges = Array.isArray(data?.edges) ? data.edges : data?.snapshotEdges;
+            if (Array.isArray(rawNodes) && Array.isArray(rawEdges) && rawNodes.length > 0) {
+              graphLoadedRef.current = true;
+              const nodesWithCoords = applySectionCoordinates(rawNodes, sectionCoordinatesText);
               setNodes(nodesWithCoords);
-              setEdges(data.edges);
+              setEdges(rawEdges);
               setMasterNodes(nodesWithCoords);
-              setMasterEdges(data.edges);
+              setMasterEdges(rawEdges);
               if (data.name) {
                 setVaultName(data.name.replace('Linear Algebra NSU - ', ''));
               }
               if (data.settings) {
                 setSettings(prev => ({ ...prev, ...data.settings }));
               }
+              // The canvas already fitted the small fallback graph on mount;
+              // re-fit once the full graph has been applied so the whole
+              // 200+ node picture is visible (delay beats the mount fit timer).
+              setTimeout(() => {
+                fitGraphFnRef.current?.();
+              }, 350);
               break;
             }
           }
